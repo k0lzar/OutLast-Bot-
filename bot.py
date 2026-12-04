@@ -1,14 +1,16 @@
 import discord
 from discord.ext import commands
 from discord import app_commands
-import json, os, datetime
+import json
+import os
+import datetime
 
 intents = discord.Intents.all()
 bot = commands.Bot(command_prefix="!", intents=intents)
 
 # --- SETTINGS ---
-LOG_CHANNEL_ID = 0  # <-- PALITAN MO: Right-click #logs channel > Copy Channel ID, paste dito
-TICKET_CATEGORY_ID = 0 # Optional, pwede 0 lang muna
+LOG_CHANNEL_ID = 0
+TICKET_CATEGORY_ID = 0
 
 try:
     with open("warns.json", "r") as f:
@@ -121,6 +123,7 @@ async def clearwarns(interaction: discord.Interaction, member: discord.Member):
 class TicketView(discord.ui.View):
     def __init__(self):
         super().__init__(timeout=None)
+
     @discord.ui.button(label="🎫 Create Ticket", style=discord.ButtonStyle.blurple, custom_id="create_ticket")
     async def create_ticket(self, interaction: discord.Interaction, button: discord.ui.Button):
         guild = interaction.guild
